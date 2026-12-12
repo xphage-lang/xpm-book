@@ -29,7 +29,7 @@ xpm version
 ```
 
 ```text
-xpm 0.1.5
+xpm 0.1.6
 ```
 
 `xpm help` prints the full command and option list for the version you
