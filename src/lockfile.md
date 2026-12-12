@@ -15,15 +15,31 @@ sha256 = "840a750678f8e1cd7b8426d8cb120c8cff4112f8d0c7740b110feef5b63ef43b"
 ```
 
 Each entry pins a dependency to an exact commit and a SHA-256 tree
-checksum, so every machine builds the identical source. Commit
-`xpm.lock` to version control. While the lockfile still satisfies the
-manifest, builds use it directly without re-resolving.
+checksum, so every machine builds the identical source. The `source`
+field records where the package came from — a registry index or a git
+URL.
 
-Regenerate it explicitly with:
+## Working with the lockfile
+
+- **Commit it.** Applications and libraries alike get reproducible
+  builds and reviewable dependency changes.
+- While the lockfile still satisfies the manifest, builds use it
+  directly without re-resolving, so a build never silently changes its
+  inputs.
+- Regenerate it explicitly after editing requirements by hand:
 
 ```sh
 xpm lock
 ```
 
+```text
+    Fetching from Spore registry
+    Verified Ed25519 signature for cli v0.1.1
+ Downloading cli v0.1.1
+   Verifying checksum for cli v0.1.1
+locked cli 0.1.1 @ 1d00043b
+xpm.lock written
+```
+
 Fetched checkouts are cached immutably under `~/.cache/xpm/pkg/`, keyed
-by package and commit.
+by package and commit; set `XPM_CACHE_DIR` to move the cache root.
