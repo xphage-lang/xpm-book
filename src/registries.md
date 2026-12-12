@@ -1,9 +1,15 @@
-# Registries and configuration
+# Registries
 
 A Spore index is a git repository with one TOML file per package under
 `packages/`. Package resolution reads the index as a git repository; it
 never depends on the discovery website. The default index is
 `https://github.com/xphage-lang/Spore`.
+
+Because the index is just a git repository, registries are
+decentralised by construction: the public Spore index, a company index
+and a personal index all work with the same commands, and package source
+always stays in each publisher's own repository on whatever git host
+they use.
 
 ## Choosing an index
 
@@ -16,29 +22,21 @@ First match wins:
 5. The default Spore index
 
 A location may be a local directory, a `file://` path or any git URL,
-so private and self-hosted registries use the same commands.
+so private and self-hosted registries use the same commands:
 
-## User configuration
-
-`~/.config/xpm/config.toml` accepts:
-
-```toml
-index = "https://github.com/xphage-lang/Spore"
-signing_key = "~/.config/xpm/signing.key"
-require_signatures = true
-stats = true
+```sh
+xpm add internal-lib --index=https://git.example.com/team/spore-index
+xpm publish --index=/srv/spore-index
 ```
 
-## Environment variables
+## Project-level index
 
-| Variable | Meaning |
-|---|---|
-| `XPHAGE_HOME` | Compiler tree |
-| `XPM_XPHAGE` | Compiler binary |
-| `XPM_INDEX` | Index location |
-| `XPM_CACHE_DIR` | Cache root |
-| `XPM_QUIET=1` | Silence progress lines |
-| `XPM_SIGNING_KEY` | Signing key file |
-| `XPM_REQUIRE_SIGNATURES=1` | Refuse unsigned entries |
-| `XPM_NO_STATS=1` / `DO_NOT_TRACK=1` | No anonymous download ping |
-| `XPM_STATS_URL` | Stats endpoint; empty disables counting |
+Point a project at a private or self-hosted index in its manifest:
+
+```toml
+[registries]
+default = "https://git.example.com/team/spore-index"
+```
+
+Everyone who clones the project then resolves against that index without
+extra configuration.
