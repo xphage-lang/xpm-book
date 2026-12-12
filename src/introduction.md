@@ -23,4 +23,4 @@ shown here is verified against it.
 - **Publishing** — `xpm publish` signs and registers a new version of
   your package in a Spore index.
 
-Start with [Getting started](ch01-getting-started.md).
+Start with [Getting started](getting-started.md).
