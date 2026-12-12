@@ -7,6 +7,8 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Updated for XPM 0.1.6: version output and signing-key
+  revocation enforcement for consumers.
 - First edition of The XPM Book, following XPM 0.1.4: getting started,
   manifest and lockfile, dependencies, building, publishing, signing,
   registries, configuration and command reference.
