@@ -48,3 +48,9 @@ xpm add cli --require-signatures
 or set `XPM_REQUIRE_SIGNATURES=1`, or `require_signatures = true` in
 `~/.config/xpm/config.toml`. The Spore registry gate verifies signatures
 cryptographically as well, so a tampered entry cannot merge.
+
+If a signing key is compromised, the registry records it in
+`security/revocations.json`. `xpm add` refuses to install a version
+signed by a revoked key, even when the signature itself is valid.
+When the registry publishes a security advisory for a package, XPM
+warns about it at install time.
