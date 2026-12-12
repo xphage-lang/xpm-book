@@ -2,13 +2,22 @@
 
 [Introduction](introduction.md)
 
-- [Getting started](ch01-getting-started.md)
-- [The manifest: xpm.toml](ch02-manifest.md)
-- [Dependencies](ch03-dependencies.md)
-- [The lockfile: xpm.lock](ch04-lockfile.md)
-- [Building and running](ch05-building.md)
-- [Signing releases](ch06-signing.md)
-- [Publishing a package](ch07-publishing.md)
-- [Registries and configuration](ch08-registries.md)
-- [XPM in continuous integration](ch09-ci.md)
+# Guide
+
+- [Getting started](getting-started.md)
+  - [The manifest: xpm.toml](manifest.md)
+  - [Dependencies](dependencies.md)
+  - [The lockfile: xpm.lock](lockfile.md)
+  - [Building and running](building.md)
+
+# Publishing
+
+- [Signing releases](signing.md)
+- [Publishing a package](publishing.md)
+  - [Publisher identity](publisher-identity.md)
+- [Registries and configuration](registries.md)
+- [XPM in continuous integration](ci.md)
+
+# Reference
+
 - [Appendix: command reference](appendix-commands.md)
