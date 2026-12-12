@@ -1,0 +1,14 @@
+[book]
+title = "The XPM Book"
+authors = ["Nahid Hasan", "AeonCoreX"]
+language = "en"
+src = "src"
+
+[output.html]
+git-repository-url = "https://github.com/xphage-lang/xpm-book"
+edit-url-template = "https://github.com/xphage-lang/xpm-book/edit/main/{path}"
+default-theme = "navy"
+preferred-dark-theme = "navy"
+
+[output.html.search]
+enable = true
