@@ -10,7 +10,7 @@ package lives in its publisher's own git repository.
 XPM is written in XPhage itself and treats the compiler as an external
 tool. This book always follows the latest XPM release, and every command
 shown here is verified against it. The examples in this edition were run
-with XPM 0.1.5.
+with XPM 0.1.6.
 
 ## What XPM does for you
 
