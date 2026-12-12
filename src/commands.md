@@ -4,7 +4,7 @@ Every XPM command, documented in detail. `xpm help` prints the same
 surface for the version you have installed:
 
 ```text
-xpm 0.1.5 -- the XPhage package manager
+xpm 0.1.6 -- the XPhage package manager
 
 Usage: xpm <command> [options]
 
