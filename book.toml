@@ -5,6 +5,7 @@ language = "en"
 src = "src"
 
 [output.html]
+number-chapters = false
 git-repository-url = "https://github.com/xphage-lang/xpm-book"
 edit-url-template = "https://github.com/xphage-lang/xpm-book/edit/main/{path}"
 default-theme = "navy"
