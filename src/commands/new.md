@@ -18,8 +18,8 @@ its entry point. With `--lib` it is a library package with
 
 `--template=<name>` scaffolds a dedicated starter per project shape
 (see [Creating a new package](../creating-a-new-package.md#project-templates)):
-`tri-modular` (`.xh` logic + `.xp0` execution), `fusion` (declarative
-`.xui` screen), `game` (deterministic fixed-timestep simulation core),
+`tri-modular` (`.xh` logic + `.xp0` execution), `fusion` (full declarative
+`.xui` app with the fusion-ui dependency), `game` (deterministic fixed-timestep simulation core),
 `web` (HTTP server on the `net` module) and `lib`. Every template
 builds and runs with `xpm run` as scaffolded. An unknown template name
 is an error naming the valid choices.

@@ -92,7 +92,7 @@ exactly as scaffolded — no placeholder code that needs fixing first.
 | Template | Shape | Entry point |
 |---|---|---|
 | `tri-modular` | Logic in `src/models.xh` (forge + pulse signature), execution in `src/main.xp0` (body + `main`) | `src/main.xp0` |
-| `fusion` | Declarative Fusion UI screen in `src/app.xui` (`flux` state, `Vision`, `Trigger`, `emit`/`absorb`) plus a runnable `src/main.xp` | `src/main.xp` |
+| `fusion` | Full declarative Fusion UI app: professional `.xui` screen in `src/app.xui` (`BeamBar`, `NavOrbit`, `flux` state, `emit`/`absorb`) with the `fusion-ui` git dependency | `src/app.xui` |
 | `game` | Deterministic fixed-timestep simulation core (`Player`, `step`, 600 ticks) that rendering/input plug into | `src/main.xp` |
 | `web` | HTTP server on the `net` module: routes `/` and `/health`; `xpm run -- serve` listens on `127.0.0.1:8080` | `src/main.xp` |
 | `lib` | Library package, same as `--lib` | `src/lib.xh` |
@@ -104,13 +104,14 @@ xpm run            # prints the routes and exits
 xpm run -- serve   # listens on http://127.0.0.1:8080
 ```
 
-The `fusion` template is honest about its one external piece: the
-Fusion engine modules are not a Spore package yet, so building
-`src/app.xui` into an app needs the
-[fusion-ui](https://github.com/xphage-lang/fusion-ui) checkout. The
-scaffolded README carries the exact `xphage build` command with the
-engine modules listed; `xpm run` on the scaffold itself works
-immediately and prints that pointer.
+The `fusion` template is a full app, not a pointer: the manifest
+declares `src/app.xui` as the `[build] entry` and
+[fusion-ui](https://github.com/xphage-lang/fusion-ui) as a git
+dependency, and `xpm run` builds and runs it end to end.
+Dependency and project sources are collected recursively
+(`.xh`/`.xp`/`.xp0`/`.xui` under `src/`), so nested engine module
+trees contribute correctly, and a dependency's own app entry is
+never injected into your build.
 
 An unknown template is rejected before anything is created:
 
