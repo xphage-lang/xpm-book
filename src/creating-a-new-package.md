@@ -1,7 +1,8 @@
 # Creating a new package
 
 `xpm new` scaffolds a package. There are two shapes: a binary project
-(the default) and a library package (`--lib`).
+(the default) and a library package (`--lib`) — plus dedicated
+[project templates](#project-templates) for common app shapes.
 
 ## A binary project
 
@@ -81,3 +82,38 @@ The name you pass becomes the directory name, the package name in the
 manifest and — for libraries — the name consumers write in `~link`.
 Choose a short, lowercase, hyphenated name; it is also the name the
 package will carry in the registry.
+
+## Project templates
+
+`xpm new <name> --template=<template>` scaffolds a starter shaped for
+one kind of project. Every template builds and runs with `xpm run`
+exactly as scaffolded — no placeholder code that needs fixing first.
+
+| Template | Shape | Entry point |
+|---|---|---|
+| `tri-modular` | Logic in `src/models.xh` (forge + pulse signature), execution in `src/main.xp0` (body + `main`) | `src/main.xp0` |
+| `fusion` | Declarative Fusion UI screen in `src/app.xui` (`flux` state, `Vision`, `Trigger`, `emit`/`absorb`) plus a runnable `src/main.xp` | `src/main.xp` |
+| `game` | Deterministic fixed-timestep simulation core (`Player`, `step`, 600 ticks) that rendering/input plug into | `src/main.xp` |
+| `web` | HTTP server on the `net` module: routes `/` and `/health`; `xpm run -- serve` listens on `127.0.0.1:8080` | `src/main.xp` |
+| `lib` | Library package, same as `--lib` | `src/lib.xh` |
+
+```sh
+xpm new shop --template=web
+cd shop
+xpm run            # prints the routes and exits
+xpm run -- serve   # listens on http://127.0.0.1:8080
+```
+
+The `fusion` template is honest about its one external piece: the
+Fusion engine modules are not a Spore package yet, so building
+`src/app.xui` into an app needs the
+[fusion-ui](https://github.com/xphage-lang/fusion-ui) checkout. The
+scaffolded README carries the exact `xphage build` command with the
+engine modules listed; `xpm run` on the scaffold itself works
+immediately and prints that pointer.
+
+An unknown template is rejected before anything is created:
+
+```text
+xpm: error: unknown template 'nope': use tri-modular, fusion, game, web or lib
+```
