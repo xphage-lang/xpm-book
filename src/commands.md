@@ -4,7 +4,7 @@ Every XPM command, documented in detail. `xpm help` prints the same
 surface for the version you have installed:
 
 ```text
-xpm 0.1.6 -- the XPhage package manager
+xpm 0.1.8 -- the XPhage package manager
 
 Usage: xpm <command> [options]
 
@@ -17,7 +17,7 @@ Commands:
   remove <name>          remove a dependency
   list                   list locked dependencies
   lock                   resolve dependencies and write xpm.lock
-  publish [--unsigned]   publish (signed, when a signing key exists)
+  publish                publish (always signed; key required)
   keygen [path] [--force]  create an Ed25519 signing key (0600, private)
   version                print the xpm version
   help                   this text
