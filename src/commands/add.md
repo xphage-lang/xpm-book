@@ -33,7 +33,7 @@ requirement.
 |---|---|
 | `--tag=<tag>` | Pin a git dependency to a tag |
 | `--index=<location>` | Resolve against a different Spore index |
-| `--require-signatures` | Refuse unsigned registry entries |
+| `--require-signatures` | Accepted for compatibility; signatures are always required |
 
 ## Examples
 
