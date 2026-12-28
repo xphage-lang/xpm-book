@@ -9,7 +9,7 @@ These options are accepted across commands:
 | `--compiler=<path>` | Path to the `xphage` compiler binary |
 | `--tag=<tag>` | With `add`: git tag to pin |
 | `--signing-key=<path>` | Ed25519 signing key file for `publish` |
-| `--require-signatures` | Refuse unsigned registry entries |
+| `--require-signatures` | Accepted for compatibility; signatures are always required |
 
 Examples:
 
