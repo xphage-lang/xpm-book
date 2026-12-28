@@ -1,7 +1,9 @@
 # Signing releases
 
-Registry entries can be signed with Ed25519 so consumers authenticate
-the publisher, not just the checksum. Create a signing key once:
+Registry entries are signed with Ed25519 so consumers authenticate
+the publisher, not just the checksum. Signing is mandatory: unsigned
+entries are refused by consumers and by the Spore registry gate, and
+publishing without a key is refused. Create a signing key once:
 
 ```sh
 xpm keygen
@@ -14,8 +16,8 @@ created Ed25519 signing key: ~/.config/xpm/signing.key
   public key file: ~/.config/xpm/signing.key.pub
   keep the private key file secret and backed up; never commit it.
   `xpm publish` will now sign new registry entries with this key.
-  next: publish a new version of your package; consumers can
-  then require signatures (require_signatures = true). Share
+  next: publish a new version of your package; consumers
+  refuse unsigned entries, so every release must be signed. Share
   only the public key above -- never the private key file.
 ```
 
@@ -36,18 +38,14 @@ recorded. See [xpm keygen](commands/keygen.md).
 
 ## For consumers
 
-`xpm add` verifies a signed entry before downloading and prints
-`Verified Ed25519 signature for <name> v<version>`. An invalid signature
-is a hard error with no override. To require signatures for every
-package:
-
-```sh
-xpm add cli --require-signatures
-```
-
-or set `XPM_REQUIRE_SIGNATURES=1`, or `require_signatures = true` in
-`~/.config/xpm/config.toml`. The Spore registry gate verifies signatures
-cryptographically as well, so a tampered entry cannot merge.
+`xpm add` verifies the entry's signature before downloading and prints
+`Verified Ed25519 signature for <name> v<version>`. An unsigned entry or
+an invalid signature is a hard error with no override and no opt-out:
+`--require-signatures` is still accepted for compatibility, and
+`XPM_REQUIRE_SIGNATURES` / `require_signatures` are deprecated and
+ignored (`=0` / `false` does not permit unsigned entries). The Spore
+registry gate verifies signatures cryptographically as well, so a
+tampered or unsigned entry cannot merge.
 
 If a signing key is compromised, the registry records it in
 `security/revocations.json`. `xpm add` refuses to install a version
