@@ -3,7 +3,7 @@
 ## Synopsis
 
 ```text
-xpm publish [--unsigned] [--index=<location>] [--backend=<name>]
+xpm publish [--index=<location>] [--backend=<name>]
             [--compiler=<path>] [--signing-key=<path>]
 ```
 
@@ -14,7 +14,7 @@ validates the manifest (including
 [publisher identity](../publisher-identity.md) against the repository
 owner), requires a clean git working tree, checks that the package
 compiles, computes the SHA-256 tree checksum, signs the entry with your
-Ed25519 key when one exists, and writes the registry entry into the
+Ed25519 key (required — publishing unsigned is refused), and writes the registry entry into the
 index working copy staged with `git add`, ready for a pull request.
 
 Each version is published once. Publishing a version that already
@@ -25,7 +25,6 @@ the new release instead.
 
 | Option | Meaning |
 |---|---|
-| `--unsigned` | Publish without a signature |
 | `--index=<location>` | Publish to a different Spore index |
 | `--signing-key=<path>` | Signing key file to use |
 | `--backend=<name>` | Backend for the compile check |
