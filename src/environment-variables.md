@@ -8,7 +8,7 @@
 | `XPM_CACHE_DIR` | Cache root for fetched checkouts and the index |
 | `XPM_QUIET=1` | Silence progress lines |
 | `XPM_SIGNING_KEY` | Ed25519 signing key file for `xpm publish` |
-| `XPM_REQUIRE_SIGNATURES=1` | Refuse unsigned registry entries |
+| `XPM_REQUIRE_SIGNATURES` | Deprecated and ignored; signatures are always required, `=0` does not permit unsigned entries |
 | `XPM_NO_STATS=1` | No anonymous download ping |
 | `DO_NOT_TRACK=1` | No anonymous download ping (honoured alongside `XPM_NO_STATS`) |
 | `XPM_STATS_URL` | Stats endpoint; empty disables counting |
