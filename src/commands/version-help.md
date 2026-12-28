@@ -19,7 +19,7 @@ xpm version
 ```
 
 ```text
-xpm 0.1.6
+xpm 0.1.8
 ```
 
 `xpm help` prints the full usage text: every command, the global
