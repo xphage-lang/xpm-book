@@ -57,6 +57,6 @@ xpm: error: refusing to publish: [package].description is empty
 
 Each version is published once; publish a new version for every change.
 
-`xpm publish --unsigned` publishes without a signature; signed is the
-recommended default. See [xpm publish](commands/publish.md) for every
+Signing is mandatory: without a signing key `xpm publish` refuses,
+and the old `--unsigned` flag is removed. Run `xpm keygen` once first. See [xpm publish](commands/publish.md) for every
 option.
