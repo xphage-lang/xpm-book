@@ -39,19 +39,12 @@ exact commits either way.
 
 ## Verification
 
-Before a package is downloaded, XPM verifies its Ed25519 signature when
-the registry entry carries one. After fetching, it verifies the SHA-256
-tree checksum against the registry entry. A mismatch is a hard error —
-there is no override flag.
-
-Older entries published before signing existed are accepted with a
-warning that names the situation and the remedy:
-
-```text
-xpm: warning: registry entry 'cli' 0.1.0 is unsigned (published before Ed25519 signing, or without a signing key); its commit pin and sha256 checksum are still verified, but its publisher is not authenticated.
-```
-
-Use `--require-signatures` to refuse unsigned entries outright; see
+Before a package is downloaded, XPM verifies its Ed25519 signature.
+Signatures are mandatory: an unsigned registry entry is a hard error,
+with no opt-out (`XPM_REQUIRE_SIGNATURES=0` and
+`require_signatures = false` are ignored). After fetching, XPM verifies
+the SHA-256 tree checksum against the registry entry. A mismatch is a
+hard error — there is no override flag. See
 [Signing releases](signing.md).
 
 ## Removing and listing
