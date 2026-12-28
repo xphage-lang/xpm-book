@@ -19,8 +19,8 @@ steps:
   reproducible across releases.
 - Set `XPM_QUIET=1` for clean logs, or leave progress lines on — they go
   to stderr and read well in CI output.
-- Set `XPM_REQUIRE_SIGNATURES=1` if your supply-chain policy requires
-  signed registry entries.
+- Signatures are always required: unsigned registry entries are
+  refused in CI exactly as locally, with no opt-out.
 
 On other CI systems, run the installer script from
 [Getting started](getting-started.md) and then the same `xpm` commands.
