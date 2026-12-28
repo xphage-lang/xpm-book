@@ -5,7 +5,6 @@ XPM reads user configuration from `~/.config/xpm/config.toml`:
 ```toml
 index = "https://github.com/xphage-lang/Spore"
 signing_key = "~/.config/xpm/signing.key"
-require_signatures = true
 stats = true
 ```
 
@@ -13,7 +12,7 @@ stats = true
 |---|---|
 | `index` | Default Spore index location |
 | `signing_key` | Ed25519 signing key file used by `xpm publish` |
-| `require_signatures` | Refuse unsigned registry entries |
+| `require_signatures` | Deprecated and ignored; signatures are always required |
 | `stats` | Anonymous download counting on or off |
 
 Command-line flags override environment variables, which override this
