@@ -92,7 +92,7 @@ exactly as scaffolded — no placeholder code that needs fixing first.
 | Template | Shape | Entry point |
 |---|---|---|
 | `tri-modular` | Logic in `src/models.xh` (forge + pulse signature), execution in `src/main.xp0` (body + `main`) | `src/main.xp0` |
-| `fusion` | Full declarative Fusion UI app: professional `.xui` screen in `src/app.xui` (`BeamBar`, `NavOrbit`, `flux` state, `emit`/`absorb`) with the `fusion-ui` git dependency | `src/app.xui` |
+| `fusion` | Full declarative PhageUI app: professional `.xui` screen in `src/app.xui` (`BeamBar`, `NavOrbit`, `flux` state, `emit`/`absorb`) with the `fusion-ui` git dependency | `src/app.xui` |
 | `game` | Deterministic fixed-timestep simulation core (`Player`, `step`, 600 ticks) that rendering/input plug into | `src/main.xp` |
 | `web` | HTTP server on the `net` module: routes `/` and `/health`; `xpm run -- serve` listens on `127.0.0.1:8080` | `src/main.xp` |
 | `lib` | Library package, same as `--lib` | `src/lib.xh` |
@@ -106,7 +106,7 @@ xpm run -- serve   # listens on http://127.0.0.1:8080
 
 The `fusion` template is a full app, not a pointer: the manifest
 declares `src/app.xui` as the `[build] entry` and
-[fusion-ui](https://github.com/xphage-lang/fusion-ui) as a git
+[fusion-ui](https://github.com/xphage-lang/PhageUI) as a git
 dependency, and `xpm run` builds and runs it end to end.
 Dependency and project sources are collected recursively
 (`.xh`/`.xp`/`.xp0`/`.xui` under `src/`), so nested engine module
