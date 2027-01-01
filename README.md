@@ -4,7 +4,7 @@ The official guide to XPM, the XPhage package manager, modelled on the
 Cargo Book. It always follows the latest XPM release; every command in
 the book is verified against the current XPM before publication.
 
-Live: https://xphage-lang.github.io/xpm-book/
+Live: https://xphage.eu.cc/xpm-book/
 
 Build locally with [mdBook](https://rust-lang.github.io/mdBook/):
 
